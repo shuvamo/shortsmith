@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="card">
+  <h1>Make a Short</h1>
+  <form method="post" action="/videos">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <label>What is it about?
+      <textarea name="topic" rows="3" maxlength="500" required placeholder="Three strange facts about octopuses"></textarea></label>
+    <div class="row">
+      <label>Language <select name="language">{% for x in languages %}<option>{{ x }}</option>{% endfor %}</select></label>
+      <label>Voice <select name="voice">{% for x in voices %}<option>{{ x }}</option>{% endfor %}</select></label>
+      <label>Picture style <select name="style">{% for x in styles %}<option>{{ x }}</option>{% endfor %}</select></label>
+      <label>Length <select name="seconds">{% for x in lengths %}<option value="{{ x }}" {% if x == 30 %}selected{% endif %}>about {{ x }} s</option>{% endfor %}</select></label>
+    </div>
+    <button>Generate video</button>
+    <p class="muted">Uses your own Gemini API key, billed by Google.</p>
+  </form>
+</section>
+<section>
+  <h2>Your videos</h2>
+  {% if videos %}<div class="grid">
+  {% for v in videos %}
+    <a class="item" href="/videos/{{ v.id }}">
+      <span class="thumb">{% if v.status in ["ready", "upload_queued", "uploading", "uploaded"] %}<video preload="metadata" muted playsinline src="/videos/{{ v.id }}/file#t=0.5"></video>{% else %}<span class="badge {{ v.status }}">{{ v.status.replace("_", " ") }}</span>{% endif %}</span>
+      <strong>{{ v.title or v.topic }}</strong><span class="badge {{ v.status }}">{{ v.status.replace("_", " ") }}</span>
+    </a>
+  {% endfor %}
+  </div>{% else %}<p class="muted">No videos yet. Describe one above.</p>{% endif %}
+</section>
+{% endblock %}

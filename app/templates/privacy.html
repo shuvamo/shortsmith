@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block body %}
+<article class="card"><h1>Privacy policy</h1>
+<p>Last updated: 13 December 2026.</p>
+<h2>What we store</h2><p>Your email, a hashed password, your Gemini API key and YouTube access tokens (both encrypted), your channel name, and the videos and text you create here. Our web server may log IP addresses to run and protect the site.</p>
+<h2>How we use it</h2><p>To run your account and do what you ask. Your topics and scripts are sent to Google's Gemini API using your key. We do not sell your data.</p>
+<h2>YouTube and Google user data</h2><p>We use YouTube API Services only to read your channel name and to upload videos you choose to send. Our use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. We do not use this data for advertising. See the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>, and revoke access at any time in <a href="https://myaccount.google.com/permissions">Google account permissions</a>.</p>
+<h2>Cookies</h2><p>A sign-in cookie keeps you logged in and protects our forms. It is necessary for the site to work.</p>
+{% if adsense %}
+<h2>Advertising</h2><p>We show ads with Google AdSense. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites. Google's advertising cookies enable it and its partners to serve ads to you based on your visits to this site and/or other sites on the internet.</p>
+<p>You can opt out of personalised advertising in <a href="https://adssettings.google.com">Google Ads Settings</a>. You can opt out of some third-party vendors' cookies at <a href="https://www.aboutads.info">aboutads.info</a>. Read <a href="https://policies.google.com/technologies/partner-sites">how Google uses data from sites that use its services</a>. Where the law requires it, we ask for your consent first.</p>
+{% endif %}
+<h2>Keeping and deleting data</h2><p>Disconnecting YouTube removes the stored tokens. Deleting your account in Settings removes your account data and videos from the live site. Videos already on YouTube stay there.</p>
+<h2>Children</h2><p>This service is not for children under 13.</p>
+<h2>Your requests and changes</h2><p>To ask for access, correction or deletion, email <a href="mailto:{{ email }}">{{ email }}</a>. We will update this page when the policy changes.</p></article>
+{% endblock %}

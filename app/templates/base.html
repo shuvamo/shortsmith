@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% if title %}{{ title }} | {% endif %}Shortsmith</title>
+{% if description %}<meta name="description" content="{{ description }}">{% endif %}
+{% if adsense %}<meta name="google-adsense-account" content="{{ adsense }}">{% endif %}
+{% if adsense and ads %}<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ adsense }}" crossorigin="anonymous"></script>{% endif %}<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="/"><i aria-hidden="true"></i>Shortsmith</a>
+  <nav>
+  {% if logged_in %}
+    <a href="/">Videos</a><a href="/settings">Settings</a>
+    <form method="post" action="/logout"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="link">Log out</button></form>
+  {% else %}
+    <a href="/how-it-works">How it works</a><a href="/guides">Guides</a><a href="/faq">FAQ</a>
+    <a href="/login">Log in</a><a class="button" href="/signup">Sign up</a>
+  {% endif %}
+  </nav>
+</header>
+<main>
+  {% if flash %}<p class="flash" role="status">{{ flash }}</p>{% endif %}
+  {% block body %}{% endblock %}
+</main>
+<footer>
+  <a href="/about">About</a> <a href="/contact">Contact</a> <a href="/how-it-works">How it works</a>
+  <a href="/guides">Guides</a> <a href="/faq">FAQ</a> <a href="/privacy">Privacy</a>
+  <a href="/terms">Terms</a> <a href="/disclaimer">Disclaimer</a>
+</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>

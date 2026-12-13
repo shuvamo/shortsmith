@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="hero">
+  <div>
+    <h1>Your idea, ready as a Short</h1>
+    <p>Type a topic. Shortsmith writes the script, draws the pictures, records the voice and adds captions. You approve it before it goes to YouTube.</p>
+    <div class="actions"><a class="button" href="/signup">Create your first Short</a> <a href="/how-it-works">See how it works</a></div>
+  </div>
+  <figure class="reel">
+    <div class="screen" aria-hidden="true">
+      <svg viewBox="0 0 270 480" preserveAspectRatio="xMidYMid slice">
+        <rect width="270" height="480" fill="#14607a"/><circle cx="220" cy="60" r="110" fill="#1d7d95"/><ellipse cx="60" cy="500" rx="220" ry="100" fill="#0c3e55"/>
+        <g stroke="#f0708a" stroke-width="15" stroke-linecap="round" fill="none">
+          <path d="M95 210q-50 40-45 100q3 25 28 20"/><path d="M112 225q-18 70-20 110q-2 25-28 40"/><path d="M135 230q0 70 12 110q8 22 30 22"/><path d="M160 222q20 60 45 85q20 18 30 0"/><path d="M175 205q55 25 55 70"/></g>
+        <ellipse cx="135" cy="160" rx="66" ry="80" fill="#f0708a"/>
+        <circle cx="112" cy="185" r="14" fill="#fff"/><circle cx="160" cy="185" r="14" fill="#fff"/><circle cx="114" cy="187" r="6" fill="#1b1030"/><circle cx="158" cy="187" r="6" fill="#1b1030"/>
+        <g fill="#fff" opacity=".35"><circle cx="40" cy="120" r="6"/><circle cx="55" cy="90" r="3"/><circle cx="232" cy="200" r="5"/></g>
+      </svg>
+      <p class="captions"><span>An octopus has</span><span>three hearts</span><span>and blue blood</span></p>
+    </div>
+    <figcaption>An illustration of the video format</figcaption>
+  </figure>
+</section>
+<section class="section"><h2>Three steps to your channel</h2>
+  <ol class="steps">
+    <li><h3>Describe it</h3><p>Pick the topic, language, voice, picture style and length.</p></li>
+    <li><h3>Review it</h3><p>Watch the finished video, check the facts and edit the title.</p></li>
+    <li><h3>Publish it</h3><p>Upload now, or choose the time you want it to go out.</p></li>
+  </ol></section>
+<section class="section duo">
+  <div><h2>What you need</h2><p>A YouTube channel and your own Gemini API key with billing turned on. Google charges you for what you generate.</p><p><a href="/faq">Read the questions and answers</a></p></div>
+  <div><h2>Before you publish</h2><ul class="links">
+    <li><a href="/guides/write-a-hook">How to write a hook for a Short</a></li>
+    <li><a href="/guides/check-ai-facts">How to fact-check an AI script</a></li>
+    <li><a href="/guides/schedule-shorts">Planning and scheduling Shorts</a></li></ul></div>
+</section>
+{% endblock %}

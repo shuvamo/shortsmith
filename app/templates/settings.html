@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Settings</h1>
+<section class="card">
+  <h2>Gemini API key</h2>
+  <p>{{ "A key is saved." if user.gemini_key else "No key yet." }} Get one at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>, with billing turned on. It is stored encrypted.</p>
+  <form method="post" action="/settings/key"><input type="hidden" name="csrf" value="{{ csrf }}">
+    <label>New key <input type="password" name="key" required autocomplete="off"></label><button>Save key</button></form>
+</section>
+<section class="card">
+  <h2>YouTube channel</h2>
+  {% if user.youtube_token %}
+    <p>Connected to <strong>{{ user.youtube_channel }}</strong>.</p>
+    <form method="post" action="/youtube/disconnect"><input type="hidden" name="csrf" value="{{ csrf }}"><button>Disconnect</button></form>
+  {% elif google_ready %}<p><a class="button" href="/youtube/connect">Connect YouTube</a></p>
+  {% else %}<p>The site owner has not added Google sign-in keys yet (see README).</p>{% endif %}
+</section>
+<section class="card">
+  <h2>Delete account</h2>
+  <p>Removes your account, key, channel connection and videos from this site.</p>
+  <form method="post" action="/account/delete" data-confirm="Delete your account permanently?"><input type="hidden" name="csrf" value="{{ csrf }}">
+    <label>Password <input type="password" name="password" required></label><button class="danger">Delete account</button></form>
+</section>
+{% endblock %}

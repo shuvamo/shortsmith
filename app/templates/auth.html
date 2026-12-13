@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="narrow card">
+  <h1>{{ "Create your account" if mode == "signup" else "Log in" }}</h1>
+  {% if mode == "signup" and not allow %}<p>Sign-ups are closed.</p>{% else %}
+  <form method="post">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <label>Email <input type="email" name="email" required autocomplete="email"></label>
+    <label>Password <input type="password" name="password" required {% if mode == "signup" %}minlength="10" autocomplete="new-password"{% else %}autocomplete="current-password"{% endif %}></label>
+    <button>{{ "Sign up" if mode == "signup" else "Log in" }}</button>
+  </form>
+  {% endif %}
+  <p class="muted">{% if mode == "login" %}New here? <a href="/signup">Sign up</a>{% else %}Have an account? <a href="/login">Log in</a>{% endif %}</p>
+</section>
+{% endblock %}

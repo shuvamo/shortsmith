@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+jinja2
+python-multipart
+python-dotenv
+itsdangerous
+cryptography
+httpx
+requests
+pillow
+google-genai>=2.25.0
+google-api-python-client
+google-auth-oauthlib

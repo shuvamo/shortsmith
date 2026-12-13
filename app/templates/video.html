@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>{{ v.title or v.topic }}</h1>
+<p><span class="badge {{ v.status }}">{{ v.status.replace("_", " ") }}</span></p>
+{% if v.error %}<p class="flash">{{ v.error }}</p>{% endif %}
+{% if v.status in ["queued", "generating", "upload_queued", "uploading"] %}
+  <section class="card" data-refresh="4"><p>{{ v.progress or "Waiting for its turn" if v.status in ["queued", "generating"] else "Sending to YouTube" }}…</p><p class="muted">This page updates by itself.</p></section>
+{% endif %}
+{% if v.status in ["ready", "upload_queued", "uploading", "uploaded"] %}
+<div class="split">
+  <video controls playsinline src="/videos/{{ v.id }}/file"></video>
+  <div>
+  {% if v.status == "ready" %}
+    <form method="post" action="/videos/{{ v.id }}/upload" class="card">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <label>Title <input name="title" maxlength="100" required value="{{ v.title }}"></label>
+      <label>Description <textarea name="description" rows="4">{{ v.description }}</textarea></label>
+      <label>Tags <input name="tags" value="{{ v.tags }}"></label>
+      <label>Visibility <select name="mode" id="mode">
+        <option value="private">Private</option><option value="unlisted">Unlisted</option>
+        <option value="public">Public now</option><option value="schedule">Schedule</option></select></label>
+      <label id="when" hidden>Publish at (your local time) <input type="datetime-local" id="local"></label>
+      <input type="hidden" name="publish_at" id="publish_at">
+      <label>Audience <select name="audience" required><option value="">Choose…</option>
+        <option value="general">Not made for kids</option><option value="kids">Made for kids</option></select></label>
+      <p class="muted">Watch it first and check the facts. It is labelled as AI-generated on YouTube.</p>
+      <button {% if not user.youtube_token %}disabled{% endif %}>Send to YouTube</button>
+      {% if not user.youtube_token %}<p><a href="/settings">Connect YouTube</a> to upload.</p>{% endif %}
+    </form>
+  {% elif v.status == "uploaded" %}
+    <section class="card">
+      <p><a href="https://studio.youtube.com/video/{{ v.youtube_id }}/edit" rel="noopener" target="_blank">Open in YouTube Studio</a></p>
+      {% if v.publish_at %}<p>Scheduled for <time datetime="{{ v.publish_at }}">{{ v.publish_at }}</time></p>{% endif %}
+    </section>
+  {% endif %}
+    <p><a href="/videos/{{ v.id }}/file" download="short-{{ v.id }}.mp4">Download MP4</a></p>
+  </div>
+</div>
+{% endif %}
+<form method="post" action="/videos/{{ v.id }}/delete" data-confirm="Delete this video from the site?">
+  <input type="hidden" name="csrf" value="{{ csrf }}"><button class="link danger">Delete video</button>
+</form>
+{% endblock %}
